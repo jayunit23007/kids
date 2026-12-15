@@ -44,6 +44,8 @@
 6. **Request Hints** - If stuck, click "Get Hint" for guidance
 7. **Continue** - The next question automatically appears after a correct answer
 
+Use **Questions & photo challenges** in the game header to expand or collapse the challenge lists and photo answer fields. The score and progress stay visible when collapsed.
+
 ### Scoring
 
 - Each question is worth 10 points

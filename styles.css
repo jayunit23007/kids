@@ -215,6 +215,21 @@ body {
     min-width: 250px;
 }
 
+.challenge-details {
+    flex: 2;
+    min-width: 0;
+}
+
+.challenge-details summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 8px 0;
+}
+
+.challenge-details[open] summary {
+    margin-bottom: 8px;
+}
+
 .questions-list {
     background: rgba(255, 255, 255, 0.15);
     padding: 12px 15px;
@@ -653,14 +668,24 @@ body {
     }
 
     .header {
-        flex-direction: column;
+        flex-direction: row;
+        flex-wrap: wrap;
         align-items: flex-start;
-        gap: 15px;
+        gap: 8px;
+    }
+
+    .header-info {
+        min-width: 0;
+    }
+
+    .challenge-details {
+        flex: 0 0 100%;
+        order: 2;
     }
 
     .score-info {
-        flex-direction: column;
-        gap: 5px;
+        flex-wrap: wrap;
+        gap: 5px 15px;
     }
 
     .team-selection {
@@ -736,12 +761,12 @@ body {
 
     /* Header should be much more compact */
     .header {
-        padding: 15px 15px;
-        gap: 10px;
+        padding: 10px 15px;
+        gap: 4px 8px;
     }
 
     .header-info {
-        width: 100%;
+        width: auto;
     }
 
     .score-info {
@@ -756,12 +781,12 @@ body {
         gap: 8px;
     }
 
-    /* Photo input area takes full width and is prominent - ADD A TITLE */
+    /* Photo inputs remain compact while keeping touch-friendly controls. */
     .photos-input-area {
         width: 100%;
         margin-top: 0px;
         padding-top: 8px;
-        gap: 10px;
+        gap: 6px;
         display: flex;
         flex-direction: column;
         background: rgba(255, 215, 0, 0.15);
@@ -770,26 +795,13 @@ body {
         border: 1px solid rgba(255, 215, 0, 0.3);
     }
 
-    /* Add title before photo input area */
-    .photos-input-area::before {
-        content: "📸 Photo Challenges:";
-        font-size: 0.75em;
-        font-weight: 600;
-        color: #ffd700;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        margin-bottom: 8px;
-        display: block;
-    }
-
-    /* Make photo inputs larger and more touch-friendly */
     .photo-input-group {
         gap: 10px;
         display: flex;
         flex-direction: row;
         align-items: center;
         width: 100%;
-        padding: 8px 0;
+        padding: 0;
     }
 
     .photo-input-group span {

@@ -48,18 +48,21 @@
                             <span id="progressDisplay">Progress: 0 / 8</span>
                         </div>
                     </div>
-                    <div class="questions-and-photos">
-                        <div class="questions-list">
-                            <div class="questions-title">Questions:</div>
-                            <div id="questionsList" class="questions-items"></div>
+                    <details class="challenge-details">
+                        <summary>Questions &amp; photo challenges</summary>
+                        <div class="questions-and-photos">
+                            <div class="questions-list">
+                                <div class="questions-title">Questions:</div>
+                                <div id="questionsList" class="questions-items"></div>
+                            </div>
+                            <div class="photos-list">
+                                <div class="photos-title">📸 Photo Challenges:</div>
+                                <div id="photosList" class="photos-items"></div>
+                            </div>
+                            <div id="photosInputArea" class="photos-input-area"></div>
                         </div>
-                        <div class="photos-list">
-                            <div class="photos-title">📸 Photo Challenges:</div>
-                            <div id="photosList" class="photos-items"></div>
-                        </div>
-                        <div id="photosInputArea" class="photos-input-area"></div>
-                    </div>
-                    <button onclick="showSettings()" class="btn-settings">⚙️</button>
+                    </details>
+                    <button onclick="showSettings()" class="btn-settings" aria-label="Game settings">⚙️</button>
                 </div>
 
                 <!-- Main Content Area -->
