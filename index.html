@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tower of London: Secrets & Spies Scavenger Hunt</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Start Screen -->
+        <div id="startScreen" class="screen active">
+            <div class="container">
+                <h1>🏰 Tower of London</h1>
+                <h2>Secrets & Spies</h2>
+                <p class="subtitle">Historic Exploration Challenge (Ages 11-14)</p>
+                
+                <div class="start-content">
+                    <p>Welcome, Explorers! You'll navigate the Tower of London to find hidden secrets, spot historic artifacts, and complete fun photo challenges with cheeky code words!</p>
+                    <p><strong>Total Points Available: 120</strong></p>
+                    
+                    <div class="team-selection">
+                        <label class="team-label">
+                            <input type="radio" name="team" value="teamA" checked>
+                            <span class="team-btn">👥 Team A</span>
+                        </label>
+                        <label class="team-label">
+                            <input type="radio" name="team" value="teamB">
+                            <span class="team-btn">👥 Team B</span>
+                        </label>
+                    </div>
+                    
+                    <input type="text" id="teamNameInput" placeholder="Enter your team name..." class="input-field">
+                    <button onclick="startHunt()" class="btn btn-primary">Start the Hunt!</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="screen">
+            <div class="game-container">
+                <!-- Header -->
+                <div class="header">
+                    <div class="header-info">
+                        <h1 id="teamNameDisplay" class="team-name">Team Name</h1>
+                        <div class="score-info">
+                            <span id="scoreDisplay">Score: 0 / 80</span>
+                            <span id="progressDisplay">Progress: 0 / 8</span>
+                        </div>
+                    </div>
+                    <div class="questions-and-photos">
+                        <div class="questions-list">
+                            <div class="questions-title">Questions:</div>
+                            <div id="questionsList" class="questions-items"></div>
+                        </div>
+                        <div class="photos-list">
+                            <div class="photos-title">📸 Photo Challenges:</div>
+                            <div id="photosList" class="photos-items"></div>
+                        </div>
+                        <div id="photosInputArea" class="photos-input-area"></div>
+                    </div>
+                    <button onclick="showSettings()" class="btn-settings">⚙️</button>
+                </div>
+
+                <!-- Main Content Area -->
+                <div class="content-area">
+                    <!-- Map Section -->
+                    <div class="map-section">
+                        <h3>🗺️ Tower Map & Route</h3>
+                        <div class="map-container">
+                            <img src="tower-map.png" alt="Tower of London Map" class="map-image">
+                            <svg id="towerMap" viewBox="0 0 400 350" preserveAspectRatio="none" class="map-overlay">
+                                <!-- Route path (animated line showing progress) -->
+                                <path id="routePath" d="" stroke="#ff6b6b" stroke-width="2" fill="none" stroke-dasharray="8,8" opacity="0.9"/>
+                                
+                                <!-- Checkpoint markers (dynamic) -->
+                                <g id="checkpoints"></g>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Question Section -->
+                    <div class="question-section">
+                        <div id="questionContent" class="question-content">
+                            <div id="partLabel" class="part-label"></div>
+                            <h2 id="locationName" class="location-name"></h2>
+                            <p id="clueText" class="clue-text"></p>
+                            
+                            <div class="answer-section">
+                                <input 
+                                    type="text" 
+                                    id="answerInput" 
+                                    placeholder="Enter your answer..."
+                                    class="input-field"
+                                    onkeypress="handleKeyPress(event)"
+                                >
+                                <button onclick="submitAnswer()" class="btn btn-primary">Submit Answer</button>
+                                <button onclick="showHint()" class="btn btn-secondary" id="hintBtn">Get Hint</button>
+                            </div>
+
+                            <div id="hintBox" class="hint-box" style="display:none;"></div>
+                            <div id="feedbackBox" class="feedback-box" style="display:none;"></div>
+                        </div>
+
+                        <!-- Completion Screen -->
+                        <div id="completionContent" style="display:none;" class="completion-content">
+                            <div class="confetti">🎉</div>
+                            <h2>Hunt Complete!</h2>
+                            <div class="final-score">
+                                <p id="finalTeamName">Team Name</p>
+                                <p class="score-large" id="finalScore">0 / 120</p>
+                                <p id="scoreMessage">Excellent exploration!</p>
+                            </div>
+                            <button onclick="restartHunt()" class="btn btn-primary">Start Over</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Indicators -->
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settingsModal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <span class="close" onclick="closeSettings()">&times;</span>
+                <h2>Game Settings</h2>
+                <button onclick="resetGame()" class="btn btn-secondary" style="width:100%; margin-bottom:10px;">Reset Game</button>
+                <button onclick="closeSettings()" class="btn btn-primary" style="width:100%;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
