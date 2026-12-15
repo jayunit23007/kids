@@ -410,8 +410,11 @@ body {
 }
 
 .map-section {
-    display: flex;
-    flex-direction: column;
+    min-width: 0;
+}
+
+.map-section summary {
+    display: none;
 }
 
 .map-section h3 {
@@ -663,8 +666,25 @@ body {
 
     .content-area {
         grid-template-columns: 1fr;
+        align-content: start;
         padding: 20px;
         gap: 15px;
+    }
+
+    .map-section summary {
+        display: list-item;
+        color: var(--primary-color);
+        font-size: 1.1em;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .map-section[open] summary {
+        margin-bottom: 15px;
+    }
+
+    .map-section h3 {
+        display: none;
     }
 
     .header {
@@ -1298,6 +1318,54 @@ body {
 }
 
 /* ===== CELEBRATION ANIMATIONS ===== */
+
+.sound-setting {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.fireworks {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+.firework-spark {
+    position: absolute;
+    width: 16px;
+    height: 6px;
+    border-radius: 6px;
+    background: var(--color);
+    box-shadow: 0 0 2px #333, 0 0 8px var(--color);
+    opacity: 0;
+    animation: firework-burst 1.5s ease-out forwards;
+}
+
+@keyframes firework-burst {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(var(--angle)) scale(0.5);
+    }
+    70% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) rotate(var(--angle)) scale(0.6);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .firework-spark {
+        animation: none;
+        opacity: 1;
+        transform: translate(var(--x), var(--y)) rotate(var(--angle));
+    }
+}
 
 @keyframes confetti {
     0% {

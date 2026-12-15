@@ -9,6 +9,16 @@ let gameState = {
     hintUsed: false
 };
 
+const mobileMapLayout = window.matchMedia('(max-width: 768px)');
+const mapSection = document.querySelector('.map-section');
+
+function updateMapLayout() {
+    mapSection.open = !mobileMapLayout.matches;
+}
+
+mobileMapLayout.addEventListener('change', updateMapLayout);
+updateMapLayout();
+
 // Initialize Game
 function startHunt() {
     const teamNameInput = document.getElementById('teamNameInput').value.trim();
@@ -129,63 +139,47 @@ function showFeedback(message, type) {
     feedbackBox.style.display = 'block';
 }
 
-// Celebration animation for correct answers
 function celebrate() {
-    // Create celebration container
-    const celebrationContainer = document.createElement('div');
-    celebrationContainer.className = 'celebration-container';
-    document.body.appendChild(celebrationContainer);
-
-    // Show success popup with emoji
-    const successPopup = document.createElement('div');
-    successPopup.className = 'success-popup';
-    successPopup.innerHTML = '🎉 AWESOME! 🎉';
-    celebrationContainer.appendChild(successPopup);
-
-    // Create confetti pieces
-    const confettiEmojis = ['🎉', '⭐', '✨', '🌟', '💫', '🎊', '🏆', '👏'];
-    for (let i = 0; i < 30; i++) {
-        const confetti = document.createElement('div');
-        confetti.className = `confetti-piece ${['left', 'center', 'right'][Math.floor(Math.random() * 3)]}`;
-        confetti.style.left = Math.random() * window.innerWidth + 'px';
-        confetti.style.top = window.innerHeight / 2 + 'px';
-        confetti.textContent = confettiEmojis[Math.floor(Math.random() * confettiEmojis.length)];
-        confetti.style.fontSize = (20 + Math.random() * 30) + 'px';
-        document.body.appendChild(confetti);
-
-        // Remove after animation
-        setTimeout(() => confetti.remove(), 1500);
+    if (document.getElementById('celebrationSound').checked) {
+        if ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) {
+            const cheer = new SpeechSynthesisUtterance('Hooray!');
+            cheer.pitch = 1.4;
+            cheer.rate = 1.1;
+            cheer.onerror = (event) => {
+                if (event.error !== 'canceled' && event.error !== 'interrupted') {
+                    console.warn('Celebration sound could not be played:', event.error);
+                }
+            };
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(cheer);
+        } else {
+            console.warn('Celebration sound is not supported by this browser.');
+        }
     }
 
-    // Create star burst
-    const starBurst = document.createElement('div');
-    starBurst.className = 'victory-burst';
-    for (let i = 0; i < 12; i++) {
-        const star = document.createElement('div');
-        star.className = 'burst-star';
-        star.textContent = '⭐';
-        star.style.fontSize = '24px';
-        star.style.left = (Math.cos((i / 12) * Math.PI * 2) * 60) + 'px';
-        star.style.top = (Math.sin((i / 12) * Math.PI * 2) * 60) + 'px';
-        starBurst.appendChild(star);
-    }
-    document.body.appendChild(starBurst);
+    const fireworks = document.createElement('div');
+    fireworks.className = 'fireworks';
+    fireworks.setAttribute('aria-hidden', 'true');
+    const colors = ['#d99a00', '#e02950', '#007eb4', '#398d1d', '#a737b9'];
 
-    // Bounce the score display
-    const scoreDisplay = document.getElementById('scoreDisplay');
-    scoreDisplay.classList.add('score-bounce');
-    setTimeout(() => scoreDisplay.classList.remove('score-bounce'), 800);
-
-    // Flash background
-    const gameContainer = document.querySelector('.game-container');
-    if (gameContainer) {
-        gameContainer.classList.add('flash-bg');
-        setTimeout(() => gameContainer.classList.remove('flash-bg'), 600);
+    for (let burst = 0; burst < 3; burst++) {
+        for (let spark = 0; spark < 12; spark++) {
+            const particle = document.createElement('span');
+            const angle = (spark / 12) * Math.PI * 2;
+            particle.className = 'firework-spark';
+            particle.style.left = `${25 + burst * 25}%`;
+            particle.style.top = `${25 + (burst % 2) * 12}%`;
+            particle.style.setProperty('--x', `${Math.cos(angle) * 65}px`);
+            particle.style.setProperty('--y', `${Math.sin(angle) * 65}px`);
+            particle.style.setProperty('--angle', `${spark * 30}deg`);
+            particle.style.setProperty('--color', colors[(spark + burst) % colors.length]);
+            particle.style.animationDelay = `${burst * 0.25}s`;
+            fireworks.appendChild(particle);
+        }
     }
 
-    // Remove celebration container after animation
-    setTimeout(() => celebrationContainer.remove(), 2000);
-    setTimeout(() => starBurst.remove(), 1500);
+    document.body.appendChild(fireworks);
+    setTimeout(() => fireworks.remove(), 2200);
 }
 
 // Update Progress Display

@@ -46,6 +46,10 @@
 
 Use **Questions & photo challenges** in the game header to expand or collapse the challenge lists and photo answer fields. The score and progress stay visible when collapsed.
 
+On mobile and tablet screens, tap **Tower Map & Route** to expand or collapse the map. It starts collapsed so the current question is easier to see.
+
+Correct answers trigger fireworks and a spoken cheer. With reduced motion enabled, the fireworks are shown without animation. Turn the sound off in **Game Settings** if needed; the voice depends on your browser and device.
+
 ### Scoring
 
 - Each question is worth 10 points

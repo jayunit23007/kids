@@ -68,7 +68,8 @@
                 <!-- Main Content Area -->
                 <div class="content-area">
                     <!-- Map Section -->
-                    <div class="map-section">
+                    <details class="map-section" open>
+                        <summary>🗺️ Tower Map &amp; Route</summary>
                         <h3>🗺️ Tower Map & Route</h3>
                         <div class="map-container">
                             <img src="tower-map.png" alt="Tower of London Map" class="map-image">
@@ -80,7 +81,7 @@
                                 <g id="checkpoints"></g>
                             </svg>
                         </div>
-                    </div>
+                    </details>
 
                     <!-- Question Section -->
                     <div class="question-section">
@@ -131,6 +132,10 @@
             <div class="modal-content">
                 <span class="close" onclick="closeSettings()">&times;</span>
                 <h2>Game Settings</h2>
+                <label class="sound-setting">
+                    <input type="checkbox" id="celebrationSound" checked>
+                    Celebration sound
+                </label>
                 <button onclick="resetGame()" class="btn btn-secondary" style="width:100%; margin-bottom:10px;">Reset Game</button>
                 <button onclick="closeSettings()" class="btn btn-primary" style="width:100%;">Close</button>
             </div>
