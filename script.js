@@ -11,6 +11,29 @@ let gameState = {
 
 const mobileMapLayout = window.matchMedia('(max-width: 768px)');
 const mapSection = document.querySelector('.map-section');
+const cheerAudio = document.getElementById('cheerAudio');
+cheerAudio.volume = 0.6;
+const cheerAudioReady = fetch('crowd-cheer.wav')
+    .then((response) => {
+        if (!response.ok) {
+            throw new Error(`Could not load celebration sound: ${response.status}`);
+        }
+        return response.blob();
+    })
+    .then((audio) => {
+        cheerAudio.src = URL.createObjectURL(audio);
+        return true;
+    })
+    .catch((error) => {
+        console.warn('Celebration sound could not be loaded:', error);
+        return false;
+    });
+
+document.getElementById('celebrationSound').addEventListener('change', (event) => {
+    if (!event.target.checked) {
+        cheerAudio.pause();
+    }
+});
 
 function updateMapLayout() {
     mapSection.open = !mobileMapLayout.matches;
@@ -49,7 +72,14 @@ function startHunt() {
 
 // Load Current Question
 function loadQuestion() {
+    while (gameState.currentQuestionIndex < gameState.questions.length &&
+           gameState.answeredQuestions.includes(gameState.currentQuestionIndex)) {
+        gameState.currentQuestionIndex++;
+    }
+
     if (gameState.currentQuestionIndex >= gameState.questions.length) {
+        updateProgress();
+        updateMap();
         showCompletion();
         return;
     }
@@ -81,6 +111,11 @@ function loadQuestion() {
 
 // Submit Answer
 function submitAnswer() {
+    if (gameState.answeredQuestions.includes(gameState.currentQuestionIndex)) {
+        showFeedback('Already answered! Moving to the next question.', 'success');
+        return;
+    }
+
     const userAnswer = document.getElementById('answerInput').value.trim().toLowerCase();
     const question = gameState.questions[gameState.currentQuestionIndex];
     
@@ -102,16 +137,26 @@ function submitAnswer() {
         
         // Trigger celebration animations
         celebrate();
-        
-        // Move to next question after a delay
-        setTimeout(() => {
-            gameState.currentQuestionIndex++;
-            loadQuestion();
-        }, 2000);
+
+        if (question.part === 'PHOTO CHALLENGES') {
+            updateQuestionsList();
+        }
+        advanceQuestionAfterFeedback();
     } else {
         // Wrong answer
         showFeedback('❌ Not quite right. Try again or ask for a hint!', 'error');
     }
+}
+
+function advanceQuestionAfterFeedback() {
+    const state = gameState;
+    const questionIndex = gameState.currentQuestionIndex;
+    setTimeout(() => {
+        if (gameState === state && gameState.currentQuestionIndex === questionIndex) {
+            gameState.currentQuestionIndex++;
+            loadQuestion();
+        }
+    }, 2000);
 }
 
 // Show Hint
@@ -141,20 +186,15 @@ function showFeedback(message, type) {
 
 function celebrate() {
     if (document.getElementById('celebrationSound').checked) {
-        if ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) {
-            const cheer = new SpeechSynthesisUtterance('Hooray!');
-            cheer.pitch = 1.4;
-            cheer.rate = 1.1;
-            cheer.onerror = (event) => {
-                if (event.error !== 'canceled' && event.error !== 'interrupted') {
-                    console.warn('Celebration sound could not be played:', event.error);
-                }
-            };
-            window.speechSynthesis.cancel();
-            window.speechSynthesis.speak(cheer);
-        } else {
-            console.warn('Celebration sound is not supported by this browser.');
-        }
+        cheerAudioReady.then((ready) => {
+            if (ready && document.getElementById('celebrationSound').checked) {
+                cheerAudio.pause();
+                cheerAudio.currentTime = 0;
+                cheerAudio.play().catch((error) => {
+                    console.warn('Celebration sound could not be played:', error);
+                });
+            }
+        });
     }
 
     const fireworks = document.createElement('div');
@@ -185,7 +225,7 @@ function celebrate() {
 // Update Progress Display
 function updateProgress() {
     const totalQuestions = gameState.questions.length;
-    const currentQuestion = gameState.currentQuestionIndex + 1;
+    const currentQuestion = Math.min(gameState.currentQuestionIndex + 1, totalQuestions);
     const totalPoints = totalQuestions * 10;
     
     const scoreDisplay = document.getElementById('scoreDisplay');
@@ -211,7 +251,7 @@ function updateMap() {
 
     gameState.questions.forEach((q, index) => {
         const isCompleted = gameState.answeredQuestions.includes(index);
-        const isCurrent = index === gameState.currentQuestionIndex;
+        const isCurrent = index === gameState.currentQuestionIndex && !isCompleted;
         
         const marker = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         marker.setAttribute('cx', q.x);
@@ -258,10 +298,10 @@ function updateQuestionsList() {
         const item = document.createElement('div');
         item.className = itemClass;
         
-        if (index === gameState.currentQuestionIndex) {
-            item.classList.add('current');
-        } else if (gameState.answeredQuestions.includes(index)) {
+        if (gameState.answeredQuestions.includes(index)) {
             item.classList.add('completed');
+        } else if (index === gameState.currentQuestionIndex) {
+            item.classList.add('current');
         }
         
         const statusIcon = gameState.answeredQuestions.includes(index) ? '✓' : (index === gameState.currentQuestionIndex ? '→' : '○');
@@ -304,6 +344,11 @@ function updateQuestionsList() {
 
 // Submit photo challenge answer
 function submitPhotoAnswer(questionIndex) {
+    if (gameState.answeredQuestions.includes(questionIndex)) {
+        console.warn('Photo challenge has already been answered.');
+        return;
+    }
+
     const input = document.getElementById(`photo-input-${questionIndex}`);
     const userAnswer = input.value.trim().toLowerCase();
     
@@ -325,10 +370,13 @@ function submitPhotoAnswer(questionIndex) {
         celebrate();
         
         // Update display
-        input.disabled = true;
-        input.value = userAnswer;
-        updateQuestionsList();
         updateProgress();
+        updateMap();
+
+        if (questionIndex === gameState.currentQuestionIndex) {
+            showFeedback(`✅ Correct! You earned ${question.points} points!`, 'success');
+            advanceQuestionAfterFeedback();
+        }
     }
 }
 

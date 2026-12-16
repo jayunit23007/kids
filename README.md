@@ -45,10 +45,13 @@
 7. **Continue** - The next question automatically appears after a correct answer
 
 Use **Questions & photo challenges** in the game header to expand or collapse the challenge lists and photo answer fields. The score and progress stay visible when collapsed.
+Photo challenges answered in the header are skipped when the main question flow reaches them.
 
 On mobile and tablet screens, tap **Tower Map & Route** to expand or collapse the map. It starts collapsed so the current question is easier to see.
 
-Correct answers trigger fireworks and a spoken cheer. With reduced motion enabled, the fireworks are shown without animation. Turn the sound off in **Game Settings** if needed; the voice depends on your browser and device.
+Correct answers trigger fireworks and a cheering sound. With reduced motion enabled, the fireworks are shown without animation. Turn the sound off in **Game Settings** if needed.
+
+The cheering sound is a shortened, faded excerpt of [Clapping hurray by starlite](https://commons.wikimedia.org/wiki/File:Clapping_hurray.ogg), released into the public domain.
 
 ### Scoring
 
