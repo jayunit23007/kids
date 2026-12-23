@@ -6,7 +6,8 @@ let gameState = {
     score: 0,
     questions: [],
     answeredQuestions: [],
-    hintUsed: false
+    hintUsed: false,
+    isSubmittingAnswer: false
 };
 
 const mobileMapLayout = window.matchMedia('(max-width: 768px)');
@@ -99,6 +100,9 @@ function loadQuestion() {
     document.getElementById('answerInput').value = '';
     document.getElementById('hintBox').style.display = 'none';
     document.getElementById('feedbackBox').style.display = 'none';
+    gameState.isSubmittingAnswer = false;
+    document.getElementById('submitAnswerBtn').disabled = false;
+    document.getElementById('submitAnswerBtn').textContent = 'Submit Answer';
     document.getElementById('answerInput').focus();
     
     gameState.hintUsed = false;
@@ -111,6 +115,10 @@ function loadQuestion() {
 
 // Submit Answer
 function submitAnswer() {
+    if (gameState.isSubmittingAnswer) {
+        return;
+    }
+
     if (gameState.answeredQuestions.includes(gameState.currentQuestionIndex)) {
         showFeedback('Already answered! Moving to the next question.', 'success');
         return;
@@ -130,6 +138,9 @@ function submitAnswer() {
 
     if (isCorrect) {
         // Correct answer
+        gameState.isSubmittingAnswer = true;
+        document.getElementById('submitAnswerBtn').disabled = true;
+        document.getElementById('submitAnswerBtn').textContent = 'Submitted';
         gameState.score += question.points;
         gameState.answeredQuestions.push(gameState.currentQuestionIndex);
         
@@ -420,7 +431,8 @@ function restartHunt() {
         score: 0,
         questions: [],
         answeredQuestions: [],
-        hintUsed: false
+        hintUsed: false,
+        isSubmittingAnswer: false
     };
 
     // Reset completion screen
@@ -449,12 +461,5 @@ window.onclick = function(event) {
     const modal = document.getElementById('settingsModal');
     if (event.target === modal) {
         modal.style.display = 'none';
-    }
-}
-
-// Handle Enter key in input
-function handleKeyPress(event) {
-    if (event.key === 'Enter') {
-        submitAnswer();
     }
 }

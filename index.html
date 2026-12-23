@@ -90,17 +90,16 @@
                             <h2 id="locationName" class="location-name"></h2>
                             <p id="clueText" class="clue-text"></p>
                             
-                            <div class="answer-section">
+                            <form class="answer-section" onsubmit="submitAnswer(); return false;">
                                 <input 
                                     type="text" 
                                     id="answerInput" 
                                     placeholder="Enter your answer..."
                                     class="input-field"
-                                    onkeypress="handleKeyPress(event)"
                                 >
-                                <button onclick="submitAnswer()" class="btn btn-primary">Submit Answer</button>
-                                <button onclick="showHint()" class="btn btn-secondary" id="hintBtn">Get Hint</button>
-                            </div>
+                                <button type="submit" id="submitAnswerBtn" class="btn btn-primary">Submit Answer</button>
+                                <button type="button" onclick="showHint()" class="btn btn-secondary" id="hintBtn">Get Hint</button>
+                            </form>
 
                             <div id="hintBox" class="hint-box" style="display:none;"></div>
                             <div id="feedbackBox" class="feedback-box" style="display:none;"></div>
