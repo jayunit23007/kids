@@ -159,7 +159,6 @@ body {
 
 .btn-primary:hover {
     background: #a01f1f;
-    transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(139, 26, 26, 0.3);
 }
 
@@ -172,7 +171,6 @@ body {
 
 .btn-secondary:hover {
     background: #e6c200;
-    transform: translateY(-2px);
 }
 
 .btn-settings {
@@ -343,7 +341,6 @@ body {
 
 .photo-submit-btn:hover {
     background: #ffd700;
-    transform: scale(1.05);
 }
 
 .photo-submit-btn:disabled {
@@ -1050,20 +1047,6 @@ body {
     }
 }
 
-@keyframes popIn {
-    0% {
-        transform: scale(0.5);
-        opacity: 0;
-    }
-    50% {
-        transform: scale(1.1);
-    }
-    100% {
-        transform: scale(1);
-        opacity: 1;
-    }
-}
-
 /* Apply animations to elements */
 #gameScreen {
     animation: fadeIn 0.6s ease-in;
@@ -1098,20 +1081,11 @@ body {
 }
 
 .btn:hover {
-    transform: translateY(-3px);
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-}
-
-.btn:active {
-    transform: translateY(-1px);
 }
 
 .btn-primary {
     animation: fadeIn 0.5s ease-out;
-}
-
-.btn-primary:active {
-    animation: popIn 0.4s ease-out;
 }
 
 .photo-input-group {
@@ -1137,13 +1111,8 @@ body {
 }
 
 .photo-submit-btn:hover:not(:disabled) {
-    transform: scale(1.1);
     background: #ffd700 !important;
     box-shadow: 0 4px 12px rgba(255, 215, 0, 0.5);
-}
-
-.photo-submit-btn:active:not(:disabled) {
-    transform: scale(0.95);
 }
 
 .question-item {
